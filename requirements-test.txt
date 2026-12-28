@@ -1,2 +1,5 @@
 jsonschema>=4.0.0
 pytest>=8.0.0
+homeassistant>=2026.11.0,<=2026.12.2
+aiofiles>=0.6.0
+requests

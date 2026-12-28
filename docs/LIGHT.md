@@ -3,6 +3,7 @@
 </p>
 
 For this platform to work, we need a .json file containing all the necessary IR or RF commands.
+See the [codebook JSON format](CODE_FORMAT.md#light) for fields, command nesting and contribution requirements.
 Find your device's brand code [here](LIGHT.md#available-codes-for-light-devices) and add the number in the `device_code` field. The component will download it to the correct folder.  If your device is not working, you will need to learn your own codes and place the .json file in `smartir/codes/light` subfolders. Please note that the `device_code` field only accepts positive numbers. The .json extension is not required.
 
 ## Configuration variables
@@ -33,7 +34,7 @@ light:
 ## Light configuration
 
 As well as the generic settings, the light supports two lists:
-`brightness` and `color_temperature`.  These should be sorted lists
+`brightness` and `colorTemperature`.  These should be sorted lists
 from lower to higher values of brightness on a scale of 1 to 255, and
 color temperature in Kelvin (normally from 2700 to 6500).  Supported
 commands are "on", "off", "brighten", "dim", "warmer", "colder" and "night".
@@ -71,3 +72,21 @@ Contributing your own code files is welcome. However, we do not accept incomplet
 | Code                             | Supported Models | Controller |
 |----------------------------------|------------------|------------|
 | [1060](../codes/light/1060.json) | TLR-002          | Broadlink  |
+
+#### Silvercrest
+
+| Code                             | Supported Models | Controller |
+|----------------------------------|------------------|------------|
+| [1080](../codes/light/1080.json) | 14135502L        | Broadlink  |
+
+#### Taobao
+
+| Code                             | Supported Models | Controller |
+|----------------------------------|------------------|------------|
+| [1100](../codes/light/1100.json) | XH-MD<br>XH-FS   | Broadlink  |
+
+#### Westinghouse
+
+| Code                             | Supported Models | Controller |
+|----------------------------------|------------------|------------|
+| [1120](../codes/light/1120.json) | GFC-52V-         | Broadlink  |

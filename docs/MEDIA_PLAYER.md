@@ -3,6 +3,7 @@
 </p>
 
 For this platform to work, we need a .json file containing all the necessary IR commands.
+See the [codebook JSON format](CODE_FORMAT.md#media-player) for fields, command nesting and contribution requirements.
 Find your device's brand code [here](MEDIA_PLAYER.md#available-codes-for-tv-devices) and add the number in the `device_code` field. The component will download it to the correct folder. If your device is not working, you will need to learn your own codes and place the .json file in `smartir/codes/media_player/` subfolders. Please note that the `device_code` field only accepts positive numbers. The .json extension is not required.
 
 ## Configuration variables:
@@ -78,22 +79,30 @@ ESPHome configuration example:
 ```yaml
 esphome:
   name: my_espir
-  platform: ESP8266
+
+esp8266:
   board: esp01_1m
 
 api:
-  services:
-    - service: send_raw_command
+  actions:
+    - action: send_raw_command
       variables:
         command: int[]
       then:
         - remote_transmitter.transmit_raw:
-            code: !lambda 'return command;'
+            carrier_frequency: 38000Hz
+            code: !lambda 'return std::vector<int32_t>(command.begin(), command.end());'
 
 remote_transmitter:
   pin: GPIO14
   carrier_duty_percent: 50%
 ```
+Set `carrier_frequency` to the frequency required by your device's IR protocol;
+38 kHz is a common example, not a universal value. Raw transmission defaults to
+0 Hz without this option. The explicit vector conversion also handles API
+arguments supplied as a FixedVector. See the [ESPHome raw transmitter
+reference](https://esphome.io/components/remote_transmitter/#remote-transmitter-transmit-raw-action).
+
 HA configuration.yaml:
 ```yaml
 smartir:
@@ -145,6 +154,7 @@ Contributing to your own code files is welcome. However, we do not accept incomp
 [1000](../codes/media_player/1000.json)|26PFL560H|Broadlink
 [1001](../codes/media_player/1001.json)|42PFL3007H/60<br>37PF9641D/10|Broadlink
 [1002](../codes/media_player/1002.json)|47PFG4109/77|Broadlink
+[1003](../codes/media_player/1003.json)|32PFS6908/12|Broadlink
 
 #### Sony
 | Code | Supported Models | Controller |
@@ -251,7 +261,7 @@ Contributing to your own code files is welcome. However, we do not accept incomp
 #### Optoma
 | Code | Supported Models | Controller |
 | ------------- | -------------------------- | ------------- |
-[1360](../codes/media_player/1360.json)| HD27 |Broadlink
+[1360](../codes/media_player/1360.json)| HD27 (sends the off command twice for confirmation) |Broadlink
 
 #### Xiaomi
 | Code | Supported Models | Controller |
@@ -328,3 +338,8 @@ Contributing to your own code files is welcome. However, we do not accept incomp
 | Code | Supported Models | Controller |
 | ------------- | -------------------------- | ------------- |
 [1640](../codes/media_player/1640.json)| 32LC818H |Broadlink
+
+#### Denon
+| Code | Supported Models | Controller |
+| ------------- | -------------------------- | ------------- |
+[1660](../codes/media_player/1660.json)| AVR-X2200W<br>RC-1192 | Broadlink
